@@ -1,0 +1,767 @@
+{
+ "generated": "2026-12-17",
+ "order": [
+  "helpdesk",
+  "portal",
+  "accounts",
+  "incidents",
+  "audits",
+  "cost"
+ ],
+ "projects": {
+  "helpdesk": {
+   "name": "Helpdesk AI agent",
+   "stack": "TypeScript · Teams · Claude",
+   "stage": "v1 in production",
+   "now": "Tuning closure requests: a Needs-you queue, suggested steps, second approvers",
+   "lead": "When a ticket closes, the agent asks the person who fixed it what they did, checks the steps, rewrites them as a reusable instruction with a confidence rating, and posts it after one click. A second bot takes requests from employees in Teams. Claude writes; code decides what is allowed.",
+   "notes": [
+    "The only ticket-system write is a comment, and only after a person clicks Post.",
+    "Passwords, PINs, tokens and access codes are scrubbed before the model, storage or the ticket see them.",
+    "Kill switch, append-only audit log, versioned config with rollback; the prompt's safety core is fixed in code.",
+    "v1 exit criteria over 30 days: reply rate at least 70%, median reply under 48 h, discarded previews at most 20%."
+   ],
+   "phases": [
+    [
+     "v1 · Closure notes",
+     "Shipped; in its 30-day measurement window",
+     100
+    ],
+    [
+     "0 · Foundations",
+     "Cluster, database, identities, bots, kill switch done; embeddings pending",
+     75
+    ],
+    [
+     "1 · Teams intake + ticket lifecycle",
+     "Intake bot shipped; stale-ticket reminders next",
+     50,
+     1
+    ],
+    [
+     "2 · Knowledge index + first aid",
+     "On-demand solver and library match shipped; auto-drafts next",
+     25,
+     1
+    ],
+    [
+     "3 · Dispatcher (routing)",
+     "Not started",
+     0
+    ],
+    [
+     "4 · Approval monitoring",
+     "Manager approval in Teams built early; IT approver step to come",
+     35
+    ],
+    [
+     "5 · Auto-resolve simple tasks",
+     "Not started; read-only diagnostics first",
+     0
+    ],
+    [
+     "6 · Measure and expand",
+     "Not started",
+     0
+    ]
+   ],
+   "live": {
+    "commits": 30,
+    "last": "2026-12-16",
+    "weekly": {
+     "start": "2026-09-28",
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      21,
+      7
+     ]
+    },
+    "recent": [
+     {
+      "date": "2026-12-16",
+      "text": "Closure requests: tests and POCs are kept out of the Solutions library",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-16",
+      "text": "Closure cards: use a short resolution comment, and no follow-up just for verification",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-16",
+      "text": "Closure requests: Suggest steps fills the steps box for the technician to edit",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-16",
+      "text": "Closure requests: a Needs you queue first, then technicians, agent, done",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-15",
+      "text": "Closure notes: post clear High matches, fill in from IT's references, improve entries",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-15",
+      "text": "Approval cards show the decision on every device",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-15",
+      "text": "A second approver for some access levels, and Agent brain issues start closed",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-11",
+      "text": "\"How do I solve this?\" on a ticket's page, with opt-in screenshots and blocked categories",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Applications with their own access levels, one approval for the fact and the form",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Agent brain threads, confirmable questions, and one AI models page",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Helpdesk Assistant: one searchable list per choice that takes a typed answer",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Helpdesk Assistant: a short yes before the request card, richer templates, no false repeat alerts",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Agent brain: issues tie each finding to its questions and fixes",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Agent brain: guard rails in code for what it proposes",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Agent brain: an owner-only chat where the agent learns the infrastructure",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Helpdesk Assistant: one fixed, structured layout for every ADO ticket",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Helpdesk Assistant: no tags on tickets; title is the requester's name and the request",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-10",
+      "text": "Helpdesk Assistant: tickets need \"Create tag definition\"; tell the requester once",
+      "kind": "Added"
+     }
+    ],
+    "versions": {
+     "agent": "1.0.29",
+     "portal": "1.0.30",
+     "assistant": "1.0.14",
+     "migrations": "023"
+    },
+    "releases": 25,
+    "since": "2026-12-02",
+    "hidden": 2
+   }
+  },
+  "portal": {
+   "name": "Admin portal (team project)",
+   "stack": "FastAPI · Postgres · Kubernetes · n8n",
+   "stage": "In production · shared with the IT team",
+   "now": "Adding app-registration access to the Permissions tab",
+   "lead": "An internal IT portal on Kubernetes, built by a small team. This page tracks only my parts: account provisioning, the permissions tracker port and the work in progress. Cost analysis and the stale-account tab, also mine, have their own pages.",
+   "notes": [
+    "Account provisioning runs as an n8n workflow; the portal tracks every run and never leaves one stuck waiting for a callback.",
+    "Production accounts are locked to directory-only provisioning, with bulk CSV upload and an e-mail domain allow-list.",
+    "The permissions tracker, a separate TypeScript service before, now runs inside the portal's Python codebase with its 24 platform connectors.",
+    "Going live with a platform connector needs a compare run that actually read the platform."
+   ],
+   "milestones": [
+    [
+     "Directory and CRM account provisioning through an n8n workflow",
+     "d",
+     "bulk CSV, run tracking"
+    ],
+    [
+     "Permissions tracker ported into the portal",
+     "d",
+     "24 platform connectors"
+    ],
+    [
+     "Pipeline builds the subscription list from per-subscription vault entries",
+     "d"
+    ],
+    [
+     "App registrations and their access in the Permissions tab",
+     "w",
+     "design agreed"
+    ],
+    [
+     "Permissions connector fixes",
+     "",
+     "parked"
+    ],
+    [
+     "Infrastructure topology tab",
+     "",
+     "parked"
+    ]
+   ],
+   "live": {
+    "commits": 15,
+    "last": "2026-10-27",
+    "weekly": {
+     "start": "2026-09-28",
+     "counts": [
+      0,
+      6,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "recent": [
+     {
+      "date": "2026-10-27",
+      "text": "WIP: Permissions connector fixes (parked off the cost-history work)",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-10-27",
+      "text": "WIP: Topology tab (parked off the cost-history work)",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-10-05",
+      "text": "Permissions: going live needs a compare run that read the platform",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-10-05",
+      "text": "Permissions: ship the tracker migration in the image",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-10-05",
+      "text": "Permissions tab: the Permissions Tracker runs inside the portal",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-06-11",
+      "text": "AD+CRM UI change + stuck 'awaiting callback' fix",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-06-11",
+      "text": "AD+CRM Provisioning",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-06-10",
+      "text": "AD Provisioning",
+      "kind": "Changed"
+     }
+    ],
+    "hidden": 6
+   }
+  },
+  "accounts": {
+   "name": "Stale account checker",
+   "stack": "PowerShell prototype · portal tab",
+   "stage": "In production as a portal tab",
+   "now": "First review rounds with account owners",
+   "lead": "Scores every directory account on its newest real activity and hands reviewers a list to confirm. Scanning is read-only; disabling or deleting is a separate, owner-only action after review.",
+   "flow": [
+    "Protected",
+    "Shared mailbox",
+    "Disabled",
+    "!Stale · 90+ days",
+    "Warning · 45–89 days",
+    "Active"
+   ],
+   "notes": [
+    "Activity is the newest of successful sign-ins, Microsoft 365 workload activity and file, mailbox and BI events in the audit log.",
+    "Only accounts that still look inactive are searched in the audit log, and a search stops at the first recent event.",
+    "A Stale verdict is confirmed only when every signal was read and is fresh; otherwise the page says what is missing.",
+    "Admin roles, owned objects or service-like names flag a possible service account, with one-click protect."
+   ],
+   "milestones": [
+    [
+     "Classification rules on three activity signals",
+     "d"
+    ],
+    [
+     "Confirmed vs unconfirmed verdicts and service-account guard",
+     "d"
+    ],
+    [
+     "Review e-mails with KEEP / REMOVE and reply parsing",
+     "d"
+    ],
+    [
+     "26 scenario tests and an independent re-implementation",
+     "d"
+    ],
+    [
+     "Ported into the admin portal",
+     "d"
+    ],
+    [
+     "Send for review, move to Disabled, owner-only delete",
+     "d"
+    ],
+    [
+     "Review rounds with account owners",
+     "w"
+    ]
+   ],
+   "live": {
+    "commits": 6,
+    "last": "2026-12-01",
+    "weekly": {
+     "start": "2026-09-28",
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+     ]
+    },
+    "recent": [
+     {
+      "date": "2026-12-01",
+      "text": "Entra ID Validation: Send for review is a button with a reviewer dialog",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-01",
+      "text": "Entra ID Validation: delete, licenses, owner-only Do not touch, review page pod",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-11-30",
+      "text": "Entra ID Validation: Move to Disabled, ready-for-deletion notice to IT",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-11-30",
+      "text": "Entra ID Validation: send review mail from a no-reply mailbox over the portal's SMTP",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-11-30",
+      "text": "Entra ID Validation: stale Entra accounts page, ported from the local prototype",
+      "kind": "Added"
+     }
+    ],
+    "hidden": 1
+   }
+  },
+  "incidents": {
+   "name": "Incident assistant",
+   "stack": "Python · read-only",
+   "stage": "Built, used on real incidents",
+   "now": "Designing a web portal: local first, then on the cluster",
+   "lead": "Paste an alert and it finds the affected Kubernetes workload or VM, runs an allow-listed read-only scan, and writes a five-part incident report. Remediation is advice for a human; the tool can't run it.",
+   "flow": [
+    "Parse alert",
+    "Classify target",
+    "!Read-only scan",
+    "Rank likely causes",
+    "Report + audit trail"
+   ],
+   "notes": [
+    "Every cloud CLI and kubectl command is checked against an allow-list; exec, run-command and port-forward are refused and logged.",
+    "Credentials go to a throwaway per-run kubeconfig that is deleted afterwards.",
+    "The test suite runs every planned command through the same guard, so a scanner that tried to change something fails CI."
+   ],
+   "milestones": [
+    [
+     "Alert parsing from webhooks and pasted chat cards",
+     "d"
+    ],
+    [
+     "Kubernetes and VM scanners",
+     "d"
+    ],
+    [
+     "Allow-list guard on every command, enforced in tests",
+     "d"
+    ],
+    [
+     "Five-part reports with a full audit trail",
+     "d"
+    ],
+    [
+     "Used for capacity, memory and pod-placement investigations",
+     "d"
+    ],
+    [
+     "Web portal, local first",
+     "w",
+     "security and features being decided"
+    ],
+    [
+     "Deploy the portal to the cluster"
+    ]
+   ],
+   "live": {
+    "commits": null,
+    "last": "2026-12-02",
+    "weekly": {
+     "start": "2026-09-28",
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      4,
+      2,
+      0,
+      0
+     ]
+    },
+    "recent": [
+     {
+      "date": "2026-12-02",
+      "text": "Pod placement and packing review",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-12-01",
+      "text": "Requests and limits review",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-27",
+      "text": "Cluster health check",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-25",
+      "text": "Memory fix for a background-job service",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-25",
+      "text": "Prescale strategy for traffic spikes",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-24",
+      "text": "Pre-traffic-spike capacity audit",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-11",
+      "text": "Unhealthy pod alert investigation",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-09",
+      "text": "Node network alert investigation",
+      "kind": "Report",
+      "dry": false
+     },
+     {
+      "date": "2026-11-09",
+      "text": "VM CPU alert investigation",
+      "kind": "Report",
+      "dry": false
+     }
+    ],
+    "reports": 9
+   }
+  },
+  "audits": {
+   "name": "Reservation audits",
+   "stack": "Python · billing APIs",
+   "stage": "Analyses run",
+   "now": "Turning one-off analyses into repeatable checks",
+   "lead": "Scripted investigations that answer \"are we paying for capacity we use?\" by joining reservations, their prices and daily utilization with real usage.",
+   "notes": [
+    "Pulls every reservation, its order price and daily utilization, and joins them with daily cost by pricing model and scale-set capacity changes.",
+    "Models pay-as-you-go vs reserved per VM family to show what to renew, exchange or let expire.",
+    "The cost collector runs unattended across all subscriptions in five stages, with per-stage timing and an error log."
+   ],
+   "milestones": [
+    [
+     "Reservation inventory, order prices and daily utilization",
+     "d"
+    ],
+    [
+     "Pay-as-you-go vs reserved model per VM family",
+     "d",
+     "three iterations"
+    ],
+    [
+     "Five-stage cost collector across all subscriptions",
+     "d"
+    ],
+    [
+     "Capacity-to-savings check for one workload",
+     "w",
+     "report only"
+    ],
+    [
+     "Repeatable scheduled run"
+    ]
+   ],
+   "live": {
+    "commits": null,
+    "last": "2026-11-12",
+    "weekly": {
+     "start": "2026-09-28",
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      2,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "recent": [
+     {
+      "date": "2026-11-12",
+      "text": "Final evidence snapshot",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-11-09",
+      "text": "Evidence snapshot",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-11-09",
+      "text": "Reservation model, iteration 3",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-11-09",
+      "text": "Reservation model, iteration 2",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-11-06",
+      "text": "Reservation model, iteration 1",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-11-06",
+      "text": "Reservation inventory pulled",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-10-30",
+      "text": "Capacity-to-savings check for one workload",
+      "kind": "Run"
+     },
+     {
+      "date": "2026-10-13",
+      "text": "Cost collector run, all subscriptions",
+      "kind": "Run"
+     }
+    ],
+    "runs": 8
+   }
+  },
+  "cost": {
+   "name": "Cost analysis",
+   "stack": "Python · Azure and AWS billing APIs · Postgres",
+   "stage": "Complete · in production",
+   "complete": true,
+   "now": "Done; open to improvements",
+   "lead": "I rebuilt the portal's first cost page into six views of cloud spend across several subscriptions and tenants, plus matching AWS views, with totals that reconcile to the provider's own billing headline.",
+   "notes": [
+    "Every total reconciled against the provider portal's headline on one service-attributed basis.",
+    "All tabs prefetched with per-tab caches; first-load API throttling (HTTP 429) eliminated.",
+    "Utilization scan streamed over Server-Sent Events to avoid ingress timeouts.",
+    "Actual vs amortized toggle, month-over-month compare, anomaly flags, forecasts that match the provider's."
+   ],
+   "milestones": [
+    [
+     "Serve closed months from Postgres",
+     "w",
+     "built; switched on after a parity check against live billing"
+    ],
+    [
+     "Faster month-over-month anomaly scan",
+     "",
+     "plan written"
+    ]
+   ],
+   "milestoneTitle": "Possible improvements",
+   "live": {
+    "commits": 26,
+    "last": "2026-10-30",
+    "weekly": {
+     "start": "2026-09-28",
+     "counts": [
+      4,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "recent": [
+     {
+      "date": "2026-10-30",
+      "text": "Cost history: serve closed months from Postgres",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-10-29",
+      "text": "Cost Analysis: closed months in Postgres, AWS cost views",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-10-01",
+      "text": "Cost Analysis: per-tenant quota, consistent figures, warm forecasts",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-09-29",
+      "text": "Cost Analysis: the basis toggle reuses the Actual view's Projected column",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-09-28",
+      "text": "Retail prices: a throttled rate lookup no longer pins the SKU forever",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-09-28",
+      "text": "Cost Analysis: tab in the URL, reservation filters, amortized prewarm",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-08-12",
+      "text": "Cost Analysis: select resource groups and export their resource detail",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-08-11",
+      "text": "Cost Analysis: ungrouped headline + coverage-based run-rate divisor",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-08-05",
+      "text": "Cost Analysis: month-vs-month compare, first-paint completeness, panel state machine",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-13",
+      "text": "Cost Analysis: a business unit split, growth analysis, portal-exact forecasts, cache prewarm",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-06",
+      "text": "Cost Analysis: per-RG reconciliation + RG-scoped forecast",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-06",
+      "text": "Cost Analysis: one service-attributed basis everywhere; drop Verify button + Flag column",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-06",
+      "text": "Cost Analysis: headline standardized on the portal-confirmed service basis",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-06",
+      "text": "Cost Analysis verify: decompose headline by ChargeType; explain the service-view gap",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-06",
+      "text": "Cost Analysis: Spend/Anomalies headline = the scan's exact query basis",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-06",
+      "text": "Cost Analysis: reconcile every total with the Azure portal headline",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-07-03",
+      "text": "Cost Analysis: eliminate first-load 429s from Cost Management",
+      "kind": "Fixed"
+     },
+     {
+      "date": "2026-07-03",
+      "text": "Cost Analysis: apply data-integrity audit fixes",
+      "kind": "Fixed"
+     }
+    ],
+    "hidden": 2
+   }
+  }
+ }
+}
