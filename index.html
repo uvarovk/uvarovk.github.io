@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT automation portfolio</title>
+<meta name="claude:search" content="A dark-themed progress tracker for IT automation projects: one completed cost-analysis tool and several projects in progress, including an AI helpdesk agent, sign-in attack alerts, an admin portal, a stale-account checker, an incident assistant and reservation audits. The front page is a progress board; each project has its own page with milestones, a 12-week activity chart and a dated log of its latest changes. Also known as a project status board, engineering portfolio or roadmap tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1726;--card:#112238;--deep:#08111d;--ink:#e6eef7;--soft:#9fb2c8;--line:#22374f;--sky:#4fb3e8;--or:#ff7a1a;--ok:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:600}
+h3{font:600 17px Outfit,sans-serif;margin:22px 0 8px;color:var(--soft)}
+p{margin:.5em 0;max-width:68ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1240px;margin:0 auto}
+header{background:var(--deep)}
+.lead{color:var(--soft);font-size:17px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:22px 0 26px}
+.figs b{display:block;font:700 clamp(28px,4vw,42px)/1 Outfit,sans-serif}
+.figs b.o{color:var(--or)}.figs b.k{color:var(--ok)}
+.figs span{font-size:14px;color:var(--soft)}
+.board{background:var(--card);border-radius:14px;padding:clamp(10px,2vw,20px)}
+.pr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em 8.5em;gap:6px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);text-decoration:none;border-radius:8px}
+.pr:last-child{border-bottom:0}
+.pr:hover{background:#16304d}
+.pr b{font-weight:600}
+.pr small{display:block;color:var(--soft);font-size:13px}
+.pr em{font:600 18px Outfit,sans-serif;font-style:normal;text-align:right}
+.pr .now{grid-column:2/4;font-size:14px;color:var(--soft)}
+.pr .now::before{content:"Now: ";color:var(--or);font-weight:600}
+.pr .act{grid-row:1/3;grid-column:4;font-size:13px;color:var(--soft)}
+@media(max-width:700px){.pr{grid-template-columns:minmax(0,1fr) 3.5em}.pr .bar{grid-column:1/-1;order:3}.pr .now{grid-column:1/-1;order:4}.pr .act{grid-row:auto;grid-column:1/-1;order:5}}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:block}
+.bar i{display:block;height:100%;background:var(--sky);border-radius:7px}
+.done .bar i,.complete .bar i{background:var(--ok)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:26px;margin-bottom:3px}
+.spark i{flex:1;background:var(--sky);border-radius:2px;min-height:2px;opacity:.85}
+.spark i.z{background:var(--line)}
+.complete{background:#0d2a22}
+.complete .board{background:#11352b}
+.complete .pr:hover{background:#174536}
+.complete .bar{background:#1f4a3d}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--soft);font-weight:500;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.top .pct{font:700 clamp(36px,5vw,52px)/1 Outfit,sans-serif;color:var(--sky)}
+.complete .top .pct,.pg.complete .pct{color:var(--ok)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:20px;background:var(--card);margin:12px 8px 4px 0}
+.pill.o{color:var(--or)}.pill.k{color:var(--ok)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0 4px}
+.stats b{display:block;font:600 24px/1.1 Outfit,sans-serif}
+.stats span{font-size:13px;color:var(--soft)}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin-top:8px}
+.chart div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px;color:var(--soft)}
+.chart i{display:block;background:var(--sky);border-radius:4px 4px 0 0;min-height:2px}
+.chart i.z{background:var(--line)}
+.chart s{text-decoration:none;color:var(--ink);font-size:12px}
+.chartx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:var(--soft);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.ms{list-style:none;padding:0;margin:4px 0}
+.ms li{position:relative;padding:5px 0 5px 28px;font-size:15px;margin:0}
+.ms li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:14px;border-radius:50%;border:2px solid var(--soft)}
+.ms li.d::before{background:var(--ok);border-color:var(--ok)}
+.ms li.d{color:var(--soft)}
+.ms li.w::before{border-color:var(--or);background:linear-gradient(90deg,var(--or) 50%,transparent 50%)}
+.ms li.w{font-weight:600}
+.ms li span{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px}
+.key li{font-size:13px!important;color:var(--soft)}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.3em 0}
+.phase{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.phase small{display:block;color:var(--soft);font-size:13px}
+.phase em{font-style:normal;text-align:right}
+.phase.cur .bar i{background:var(--or)}
+@media(max-width:600px){.phase{grid-template-columns:minmax(0,1fr) 3em}.phase .bar{grid-column:1/-1;order:3}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.flow span{background:var(--card);border-radius:8px;padding:7px 12px;font-size:14px}
+.flow span.x{background:var(--or);color:#1a0d00;font-weight:600}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;margin:0}
+.tl time{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.tl .fx{display:inline-block;font-size:12px;font-weight:600;color:var(--or);margin-right:6px}
+.vers{display:flex;flex-wrap:wrap;gap:8px}
+.vers span{background:var(--card);border-radius:8px;padding:6px 12px;font-size:14px}
+.vers b{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--soft)}
+.pager a:hover{color:var(--ink)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ok);color:#06231a;border-color:var(--ok)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 14px}
+.kpis b{display:block;font:600 24px/1.1 Outfit,sans-serif}
+.kpis span{font-size:13px;color:var(--soft)}
+.bars div{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--sky)}
+.bars i.hot{background:var(--or)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+footer{background:var(--deep);color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<main id="app"><div class="band"><div class="w"><h1>IT automation portfolio</h1><p class="lead" id="msg">Loading the latest project data…</p></div></div></main>
+<footer class="band">
+<div class="w">
+<p>Stack across the projects: Python (FastAPI, SQLAlchemy, APScheduler), TypeScript (Node, Next.js), PowerShell, PostgreSQL, Kubernetes with Helm, Bicep, Azure and AWS cost and identity APIs, Microsoft Teams bots, and Claude.</p>
+<p>Activity is pulled from each project's commits, releases and run logs, then scrubbed: employer names, tenants, domains, people and real cost figures are left out on purpose.</p>
+</div>
+</footer>
+
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=s=>{if(!s)return '–';const [y,m,d]=s.split('-').map(Number);return `${M[m-1]} ${d}, ${y}`};
+const month=s=>{const [y,m]=s.split('-').map(Number);return `${M[m-1]} ${y}`};
+const short=s=>{const [,m,d]=s.split('-').map(Number);return `${M[m-1]} ${d}`};
+const bar=p=>`<span class="bar" role="img" aria-label="${p}% done"><i style="width:${p}%"></i></span>`;
+let D,order;
+
+const pct=p=>p.complete?100:p.phases?Math.round(p.phases.reduce((a,x)=>a+x[2],0)/p.phases.length):Math.round(p.milestones.filter(m=>m[1]==='d').length/p.milestones.length*100);
+const ago=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);const n=Math.round((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(y,m-1,d))/864e5);return n<=0?'today':n===1?'yesterday':n<14?`${n} days ago`:n<60?`${Math.round(n/7)} weeks ago`:`${Math.round(n/30)} months ago`};
+const spark=c=>{const mx=Math.max(1,...c);return `<span class="spark" aria-hidden="true">${c.map(v=>`<i class="${v?'':'z'}" style="height:${v?Math.max(12,v/mx*100):8}%"></i>`).join('')}</span>`};
+const unit=p=>p.live.reports!=null?['reports','report']:p.live.runs!=null?['runs','run']:['changes','change'];
+const count=p=>p.live.commits??p.live.reports??p.live.runs??0;
+
+const row=(k,p)=>`<a class="pr${p.complete?' done':''}" href="#${k}"><span><b>${esc(p.name)}</b><small>${esc(p.stack)}</small></span>${bar(pct(p))}<em>${pct(p)}%</em><span class="now">${esc(p.now)}</span><span class="act">${spark(p.live.weekly.counts)}Last activity ${esc(ago(p.live.last))}</span></a>`;
+
+function home(){
+ const open=order.filter(k=>!D.projects[k].complete),done=order.filter(k=>D.projects[k].complete);
+ const avg=Math.round(open.reduce((a,k)=>a+pct(D.projects[k]),0)/open.length);
+ const recent=open.reduce((a,k)=>a+D.projects[k].live.weekly.counts.slice(-4).reduce((x,y)=>x+y,0),0);
+ document.title='IT automation portfolio';
+ app.innerHTML=`<header class="band"><div class="w">
+ <h1>${done.length} project finished, ${open.length} in active development</h1>
+ <p class="lead">A live tracker of the IT automation work I'm building. Open any project for its milestones and its latest changes, pulled from the work itself.</p>
+ <div class="figs"><div><b class="k">${done.length}</b><span>complete</span></div><div><b class="o">${open.length}</b><span>in progress</span></div><div><b>${avg}%</b><span>average progress of open work</span></div><div><b>${recent}</b><span>changes and runs in the last 4 weeks</span></div><div><b>${esc(day(D.generated))}</b><span>data pulled</span></div></div>
+ <div class="board" aria-label="Projects in progress">${open.map(k=>row(k,D.projects[k])).join('')}</div>
+ </div></header>
+ <section class="band complete"><div class="w"><h2>Completed, still open to improvement</h2>
+ <p class="lead">Finished and in daily use. It may still change where a change makes it faster or more useful.</p>
+ <div class="board">${done.map(k=>row(k,D.projects[k])).join('')}</div></div></section>`;
+}
+
+function chart(w){
+ const c=w.counts,mx=Math.max(1,...c),[y,m,d]=w.start.split('-').map(Number);
+ const lab=c.map((_,i)=>{const t=new Date(y,m-1,d+7*i);return i%3===0?`${M[t.getMonth()]} ${t.getDate()}`:''});
+ return `<div class="chart" role="img" aria-label="Activity per week, last 12 weeks: ${c.join(', ')}">${c.map(v=>`<div>${v?`<s>${v}</s>`:''}<i class="${v?'':'z'}" style="height:${v?v/mx*85:2}%"></i></div>`).join('')}</div><div class="chartx">${lab.map(l=>`<span>${l}</span>`).join('')}</div>`;
+}
+
+function page(k){
+ const p=D.projects[k],L=p.live,i=order.indexOf(k),prev=order[(i+order.length-1)%order.length],next=order[(i+1)%order.length],u=unit(p);
+ document.title=p.name+' · IT automation portfolio';
+ const ms=p.milestones?`<h3>${esc(p.milestoneTitle||'Milestones')}</h3><ul class="ms">${p.milestones.map(([t,s,n])=>`<li class="${s||''}">${esc(t)}${n?`<span>${esc(n)}</span>`:''}</li>`).join('')}</ul><ul class="ms key"><li class="d">done</li><li class="w">working on now</li><li>next</li></ul>`:'';
+ const ph=p.phases?`<h3>Roadmap phases</h3>${p.phases.map(([n,d,v,c])=>`<div class="phase${c?' cur':''}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span>${bar(v)}<em>${v}%</em></div>`).join('')}<p class="note">Phase percentages are estimated from the roadmap against what is merged.</p>`:'';
+ const fl=p.flow?`<div class="flow">${p.flow.map(s=>s[0]==='!'?`<span class="x">${esc(s.slice(1))}</span>`:`<span>${esc(s)}</span>`).join('')}</div>`:'';
+ const v=L.versions&&Object.keys(L.versions).length?`<h3>Current releases</h3><div class="vers">${['agent','portal','assistant'].filter(x=>L.versions[x]).map(x=>`<span>${x} <b>${esc(L.versions[x])}</b></span>`).join('')}${L.versions.migrations?`<span>database migration <b>${esc(L.versions.migrations)}</b></span>`:''}</div>`:'';
+ const last4=L.weekly.counts.slice(-4).reduce((a,b)=>a+b,0);
+ app.innerHTML=`<section class="band${p.complete?' complete':''}"><div class="w pg${p.complete?' complete':''}">
+ <a class="back" href="#">← All projects</a>
+ <div class="top"><h1>${esc(p.name)}</h1><span class="pct">${pct(p)}%</span></div>
+ <span class="pill${p.complete?' k':''}">${esc(p.stage)}</span><span class="pill o">Now: ${esc(p.now)}</span>
+ <div style="margin:12px 0 8px">${bar(pct(p))}</div>
+ <p class="lead">${esc(p.lead)}</p>${fl}
+ <div class="stats"><div><b>${esc(day(L.last))}</b><span>last activity, ${esc(ago(L.last))}</span></div><div><b>${count(p)}</b><span>${u[0]} this year</span></div><div><b>${last4}</b><span>${last4===1?u[1]:u[0]} in the last 4 weeks</span></div>${L.releases?`<div><b>${L.releases}</b><span>releases since ${esc(day(L.since))}</span></div>`:''}</div>
+ <h3>Activity per week</h3>${chart(L.weekly)}
+ ${k==='cost'?costMock():''}
+ <div class="two" style="margin-top:12px"><div>${ph}${ms}${v}</div><div><h3>How it works</h3><ul>${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div></div>
+ ${L.monthly?`<h3>Activity by month</h3><ol class="tl">${L.recent.map(r=>`<li><time datetime="${esc(r.date.slice(0,7))}">${esc(month(r.date))}</time><span>${esc(r.text)}</span></li>`).join('')}</ol><p class="note">This is security work, so individual changes aren't listed.</p>`
+ :`<h3>Latest ${u[0]}</h3><ol class="tl">${L.recent.map(r=>`<li><time datetime="${esc(r.date)}">${esc(short(r.date))}</time><span>${r.kind==='Fixed'?'<span class="fx">Fix</span>':''}${esc(r.text)}</span></li>`).join('')}</ol>${L.hidden?`<p class="note">${L.hidden} security-related ${L.hidden===1?'change is':'changes are'} counted but not listed.</p>`:''}`}
+ <div class="pager"><a href="#${prev}">← ${esc(D.projects[prev].name)}</a><a href="#${next}">${esc(D.projects[next].name)} →</a></div>
+ </div></section>`;
+ if(k==='cost')wireTabs();
+}
+
+const tabs={
+ Overview:{k:[['$48,210','this month, actual'],['$51,900','forecast'],['+6.1%','vs last month']],b:[['Compute',46],['Kubernetes',22],['Databases',14],['Storage',9],['Networking',6],['Other',3]],u:'%'},
+ Spend:{k:[['14','resource groups'],['$31,450','top 5 groups'],['CSV','export of any group']],b:[['web-prod',12400],['data-prod',8100],['k8s-shared',5600],['analytics',3150],['dev-sandbox',2200]],u:'$'},
+ Anomalies:{k:[['3','flagged this month'],['+$2,140','largest jump'],['MoM','compare any two months']],b:[['Log ingestion',2140],['Egress',880],['Premium disks',410]],u:'$',hot:0},
+ Reservations:{k:[['91%','average utilization'],['$6,300','saved this month'],['2','expiring in 60 days']],b:[['D-series, 3y',98],['E-series, 1y',94],['F-series, 1y',71],['SQL vCore',88]],u:'%',hot:2},
+ Utilization:{k:[['37','VMs scanned'],['9','under 10% CPU'],['SSE','streamed results']],b:[['vm-batch-02',4],['vm-report-01',7],['vm-api-03',38],['vm-web-01',61]],u:'%',hot:0},
+ History:{k:[['36','closed months stored'],['0','parity diffs'],['Postgres','served locally']],b:[['Jul',44100],['Aug',45300],['Sep',46800],['Oct',45400],['Nov',47900],['Dec',48210]],u:'$'}
+};
+const names=Object.keys(tabs);
+const costMock=()=>`<h3>The six tabs</h3><div class="panel"><div class="tabs" role="tablist" id="tabs">${names.map((n,i)=>`<button role="tab" id="t-${n}" aria-selected="${i===0}">${n}</button>`).join('')}</div><div id="tabview" role="tabpanel" aria-live="polite"></div><p class="note">Illustrative figures for a fictional estate; the layout and logic match the real tabs.</p></div>`;
+const fmt=(v,u)=>u==='$'?'$'+v.toLocaleString('en-US'):v+'%';
+function show(n){
+ const t=tabs[n],max=Math.max(...t.b.map(x=>x[1])),tl=document.getElementById('tabs');
+ tl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.id==='t-'+n));
+ document.getElementById('tabview').innerHTML=`<div class="kpis">${t.k.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="bars">${t.b.map(([l,v],i)=>`<div><span>${esc(l)}</span><i class="${i===t.hot?'hot':''}" style="width:${(v/(t.u==='%'?100:max)*100).toFixed(1)}%"></i><em>${fmt(v,t.u)}</em></div>`).join('')}</div>`;
+}
+function wireTabs(){
+ const tl=document.getElementById('tabs');
+ tl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});
+ tl.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=names.indexOf(document.activeElement.textContent);if(i<0)return;const n=names[(i+(e.key==='ArrowRight'?1:names.length-1))%names.length];show(n);document.getElementById('t-'+n).focus()});
+ show('Overview');
+}
+
+function route(){
+ const k=location.hash.slice(1);
+ if(D.projects[k])page(k);else home();
+ window.scrollTo(0,0);
+}
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+ D=j;order=j.order;route();addEventListener('hashchange',route);
+}).catch(()=>{document.getElementById('msg').textContent='The project data could not be loaded. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
