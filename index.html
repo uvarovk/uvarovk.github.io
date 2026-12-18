@@ -99,14 +99,13 @@ li{margin:.3em 0}
 .pager a:hover{color:var(--ink)}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
 .tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ok);color:#06231a;border-color:var(--ok)}
-.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 14px}
-.kpis b{display:block;font:600 24px/1.1 Outfit,sans-serif}
-.kpis span{font-size:13px;color:var(--soft)}
-.bars div{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
-.bars i{display:block;height:12px;border-radius:6px;background:var(--sky)}
-.bars i.hot{background:var(--or)}
-.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tabs button[aria-pressed=true]{background:var(--ok);color:#06231a;border-color:var(--ok)}
+.shot img,.pc img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;margin-top:20px}
+.pc{background:var(--card);border-radius:14px;padding:14px;text-decoration:none}
+.pc:hover{background:#16304d}
+.pc b{display:block;font:600 19px Outfit,sans-serif;margin-top:12px}
+.pc span{color:var(--soft);font-size:14px}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 footer{background:var(--deep);color:var(--soft);font-size:15px}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
@@ -151,6 +150,7 @@ function home(){
  <div class="figs"><div><b class="k">${done.length}</b><span>complete</span></div><div><b class="o">${open.length}</b><span>in progress</span></div><div><b>${avg}%</b><span>average progress of open work</span></div><div><b>${recent}</b><span>changes and runs in the last 4 weeks</span></div><div><b>${esc(day(D.generated))}</b><span>data pulled</span></div></div>
  <div class="board" aria-label="Projects in progress">${open.map(k=>row(k,D.projects[k])).join('')}</div>
  </div></header>
+ ${cards()}
  <section class="band complete"><div class="w"><h2>Completed, still open to improvement</h2>
  <p class="lead">Finished and in daily use. It may still change where a change makes it faster or more useful.</p>
  <div class="board">${done.map(k=>row(k,D.projects[k])).join('')}</div></div></section>`;
@@ -178,37 +178,26 @@ function page(k){
  <p class="lead">${esc(p.lead)}</p>${fl}
  <div class="stats"><div><b>${esc(day(L.last))}</b><span>last activity, ${esc(ago(L.last))}</span></div><div><b>${count(p)}</b><span>${u[0]} this year</span></div><div><b>${last4}</b><span>${last4===1?u[1]:u[0]} in the last 4 weeks</span></div>${L.releases?`<div><b>${L.releases}</b><span>releases since ${esc(day(L.since))}</span></div>`:''}</div>
  <h3>Activity per week</h3>${chart(L.weekly)}
- ${k==='cost'?costMock():''}
+ ${SCREENS[k]?gallery(k):''}
  <div class="two" style="margin-top:12px"><div>${ph}${ms}${v}</div><div><h3>How it works</h3><ul>${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div></div>
  ${L.monthly?`<h3>Activity by month</h3><ol class="tl">${L.recent.map(r=>`<li><time datetime="${esc(r.date.slice(0,7))}">${esc(month(r.date))}</time><span>${esc(r.text)}</span></li>`).join('')}</ol><p class="note">This is security work, so individual changes aren't listed.</p>`
  :`<h3>Latest ${u[0]}</h3><ol class="tl">${L.recent.map(r=>`<li><time datetime="${esc(r.date)}">${esc(short(r.date))}</time><span>${r.kind==='Fixed'?'<span class="fx">Fix</span>':''}${esc(r.text)}</span></li>`).join('')}</ol>${L.hidden?`<p class="note">${L.hidden} security-related ${L.hidden===1?'change is':'changes are'} counted but not listed.</p>`:''}`}
  <div class="pager"><a href="#${prev}">← ${esc(D.projects[prev].name)}</a><a href="#${next}">${esc(D.projects[next].name)} →</a></div>
  </div></section>`;
- if(k==='cost')wireTabs();
+ if(SCREENS[k])wireShots(k);
 }
 
-const tabs={
- Overview:{k:[['$48,210','this month, actual'],['$51,900','forecast'],['+6.1%','vs last month']],b:[['Compute',46],['Kubernetes',22],['Databases',14],['Storage',9],['Networking',6],['Other',3]],u:'%'},
- Spend:{k:[['14','resource groups'],['$31,450','top 5 groups'],['CSV','export of any group']],b:[['web-prod',12400],['data-prod',8100],['k8s-shared',5600],['analytics',3150],['dev-sandbox',2200]],u:'$'},
- Anomalies:{k:[['3','flagged this month'],['+$2,140','largest jump'],['MoM','compare any two months']],b:[['Log ingestion',2140],['Egress',880],['Premium disks',410]],u:'$',hot:0},
- Reservations:{k:[['91%','average utilization'],['$6,300','saved this month'],['2','expiring in 60 days']],b:[['D-series, 3y',98],['E-series, 1y',94],['F-series, 1y',71],['SQL vCore',88]],u:'%',hot:2},
- Utilization:{k:[['37','VMs scanned'],['9','under 10% CPU'],['SSE','streamed results']],b:[['vm-batch-02',4],['vm-report-01',7],['vm-api-03',38],['vm-web-01',61]],u:'%',hot:0},
- History:{k:[['36','closed months stored'],['0','parity diffs'],['Postgres','served locally']],b:[['Jul',44100],['Aug',45300],['Sep',46800],['Oct',45400],['Nov',47900],['Dec',48210]],u:'$'}
+const SCREENS={
+ cost:{title:'Cost analysis',text:'Where cloud spend goes, what changed and why',shots:[['cost-overview','Overview'],['cost-reservations','Reservations'],['cost-history','History']]},
+ helpdesk:{title:'Helpdesk agent portal',text:'What the agent is doing and what needs a person',shots:[['helpdesk-overview','Overview'],['helpdesk-closures','Closure requests'],['helpdesk-solutions','Solutions library']]},
+ portal:{title:'Permissions tracker',text:'An internally created app that I integrated into the portal, making sure it worked properly after deployment',credit:'This is an internally created app. I integrated it into the portal and made sure it worked properly after deployment; the original design is not mine.',shots:[['permissions-overview','Overview'],['permissions-users','Users']]},
+ accounts:{title:'Stale account checker',text:'Inactive accounts, sorted for review',shots:[['accounts-list','Accounts']]}
 };
-const names=Object.keys(tabs);
-const costMock=()=>`<h3>The six tabs</h3><div class="panel"><div class="tabs" role="tablist" id="tabs">${names.map((n,i)=>`<button role="tab" id="t-${n}" aria-selected="${i===0}">${n}</button>`).join('')}</div><div id="tabview" role="tabpanel" aria-live="polite"></div><p class="note">Illustrative figures for a fictional estate; the layout and logic match the real tabs.</p></div>`;
-const fmt=(v,u)=>u==='$'?'$'+v.toLocaleString('en-US'):v+'%';
-function show(n){
- const t=tabs[n],max=Math.max(...t.b.map(x=>x[1])),tl=document.getElementById('tabs');
- tl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.id==='t-'+n));
- document.getElementById('tabview').innerHTML=`<div class="kpis">${t.k.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="bars">${t.b.map(([l,v],i)=>`<div><span>${esc(l)}</span><i class="${i===t.hot?'hot':''}" style="width:${(v/(t.u==='%'?100:max)*100).toFixed(1)}%"></i><em>${fmt(v,t.u)}</em></div>`).join('')}</div>`;
-}
-function wireTabs(){
- const tl=document.getElementById('tabs');
- tl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});
- tl.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=names.indexOf(document.activeElement.textContent);if(i<0)return;const n=names[(i+(e.key==='ArrowRight'?1:names.length-1))%names.length];show(n);document.getElementById('t-'+n).focus()});
- show('Overview');
-}
+const pic=(k,[f,n],lazy)=>`<img src="${f}.webp" width="2160" height="1350" alt="${esc(`${SCREENS[k].title}, ${n} screen, redrawn with mock data`)}"${lazy?' loading="lazy"':''}>`;
+const cards=()=>`<section class="band"><div class="w"><h2>Portals I built and integrated</h2><p class="lead">How each one is laid out. These are redrawn pictures with invented names and numbers, not the live tools.</p>
+ <div class="pcs">${Object.keys(SCREENS).filter(k=>D.projects[k]).map(k=>`<a class="pc" href="#${k}">${pic(k,SCREENS[k].shots[0],1)}<b>${esc(SCREENS[k].title)}</b><span>${esc(SCREENS[k].text)}</span></a>`).join('')}</div></div></section>`;
+const gallery=k=>{const g=SCREENS[k];return `<h3>How it looks</h3><div class="panel">${g.shots.length>1?`<div class="tabs" id="shots">${g.shots.map(([,n],i)=>`<button aria-pressed="${i===0}" data-i="${i}">${esc(n)}</button>`).join('')}</div>`:''}<div id="shot" class="shot" aria-live="polite">${pic(k,g.shots[0])}</div><p class="note">A redrawn picture of the layout. All names and numbers are invented.</p>${g.credit?`<p class="note">${esc(g.credit)}</p>`:''}</div>`};
+function wireShots(k){document.getElementById('shots')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.currentTarget.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('shot').innerHTML=pic(k,SCREENS[k].shots[b.dataset.i])})}
 
 function route(){
  const k=location.hash.slice(1);

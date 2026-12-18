@@ -197,7 +197,7 @@
    "notes": [
     "Account provisioning runs as an n8n workflow; the portal tracks every run and never leaves one stuck waiting for a callback.",
     "Production accounts are locked to directory-only provisioning, with bulk CSV upload and an e-mail domain allow-list.",
-    "The permissions tracker, a separate TypeScript service before, now runs inside the portal's Python codebase with its 24 platform connectors.",
+    "The permissions tracker is an internally created app that I integrated into the portal's Python codebase, with its 24 platform connectors, and I made sure it worked properly after deployment.",
     "Going live with a platform connector needs a compare run that actually read the platform."
    ],
    "milestones": [
@@ -207,7 +207,7 @@
      "bulk CSV, run tracking"
     ],
     [
-     "Permissions tracker ported into the portal",
+     "Internally created permissions tracker integrated into the portal",
      "d",
      "24 platform connectors"
     ],
