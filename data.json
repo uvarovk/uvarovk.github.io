@@ -627,13 +627,14 @@
    "stack": "Python · Azure and AWS billing APIs · Postgres",
    "stage": "Complete · in production",
    "complete": true,
-   "now": "Done; open to improvements",
+   "now": "Reservation costs and savings added; still open to improvements",
    "lead": "I rebuilt the portal's first cost page into six views of cloud spend across several subscriptions and tenants, plus matching AWS views, with totals that reconcile to the provider's own billing headline.",
    "notes": [
     "Every total reconciled against the provider portal's headline on one service-attributed basis.",
     "All tabs prefetched with per-tab caches; first-load API throttling (HTTP 429) eliminated.",
     "Utilization scan streamed over Server-Sent Events to avoid ingress timeouts.",
-    "Actual vs amortized toggle, month-over-month compare, anomaly flags, forecasts that match the provider's."
+    "Actual vs amortized toggle, month-over-month compare, anomaly flags, forecasts that match the provider's.",
+    "Cost increases, cost removed and the monthly change add up to the provider's month-end forecast; resources no longer in use are listed with what they cost."
    ],
    "milestones": [
     [
@@ -649,8 +650,8 @@
    ],
    "milestoneTitle": "Possible improvements",
    "live": {
-    "commits": 26,
-    "last": "2026-10-30",
+    "commits": 30,
+    "last": "2026-12-18",
     "weekly": {
      "start": "2026-09-28",
      "counts": [
@@ -665,10 +666,30 @@
       0,
       0,
       0,
-      0
+      4
      ]
     },
     "recent": [
+     {
+      "date": "2026-12-18",
+      "text": "Cost Analysis: growth breakdown adds up to the provider's month-end forecast",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-17",
+      "text": "Cost Analysis: reservation savings card and a clearer view of what drove the month's change",
+      "kind": "Changed"
+     },
+     {
+      "date": "2026-12-17",
+      "text": "Cost Analysis: pay-as-you-go equivalent, showing what reservations save",
+      "kind": "Added"
+     },
+     {
+      "date": "2026-12-17",
+      "text": "Cost Analysis: reservation cost per month, included in the monthly history",
+      "kind": "Added"
+     },
      {
       "date": "2026-10-30",
       "text": "Cost history: serve closed months from Postgres",
